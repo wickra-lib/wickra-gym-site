@@ -1,15 +1,17 @@
 ---
 layout: home
-title: "Wickra Gym — A Gymnasium-compatible, microstructure-aware backtest environment with O(1) steps for deterministic reinforcement-learning rollouts"
+title: "Wickra Gym — a Gymnasium backtest environment for RL"
 titleTemplate: false
 
 hero:
-  name: "Wickra Gym"
+  name: "Wickra Gym "
   text: "O(1) steps. Deterministic rollouts."
   tagline: "A Gymnasium-compatible, microstructure-aware backtest environment: precompute the dataset to a fixed feature tensor once, and every step() becomes a pure array index."
   image:
     src: /wickra-mark.svg
     alt: "Wickra Gym"
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
