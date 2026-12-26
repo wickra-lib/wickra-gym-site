@@ -12,11 +12,12 @@ Reinforcement learning needs millions of steps. An environment that recomputes i
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved and
-free for any use, including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-gym).
+The environment core and a CLI that rolls out a fixed policy are in
+[wickra-lib/wickra-gym](https://github.com/wickra-lib/wickra-gym). License:
+[MIT](https://github.com/wickra-lib/wickra-gym/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-gym/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Gym is software, **not** a trading system, and is provided **as-is with no
-warranty**. It does not give financial advice. Use it at your own risk.
+Reward in the environment is a number computed from replayed candles, not a return.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

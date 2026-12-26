@@ -3,13 +3,7 @@ title: Benchmarks
 description: "Micro-benchmarks for wickra-gym-core, measured with criterion via the gym-bench crate."
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Gym. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Gym benchmarks
 
 Micro-benchmarks for `wickra-gym-core`, measured with
 [criterion](https://github.com/bheisler/criterion.rs) via the `gym-bench` crate:
@@ -63,5 +57,3 @@ pass that turns every later `step()` into a pure index.
   not results.
 - The nightly `bench.yml` workflow re-runs this on a schedule and uploads the
   report as a CI artifact.
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-gym/blob/main/BENCHMARKS.md), measured with the commands it names.

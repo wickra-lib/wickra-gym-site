@@ -51,20 +51,18 @@ const installTabs = [
 
 ## Install
 
-The same engine from every language — native Rust, Python, Node.js and WASM, plus a C
-ABI for C, C++, C#, Go, Java and R.
+For reinforcement learning you will most likely want the Python package and its Gymnasium
+wrapper; the environment underneath steps the same way from the other nine languages.
 
 <InstallTabs :tabs="installTabs" />
 
-The [API pages](/api/rust) carry a quick start per language; the
-[repository README](https://github.com/wickra-lib/wickra-gym#readme) the same in one place.
+A first episode in each language: [API pages](/api/python).
 
 ## Built on the Wickra core
 
-Wickra Gym is part of the [Wickra](https://wickra.org) ecosystem — one indicator core,
-twenty-three products, the same ten-language binding surface in every one of them,
-checked byte-for-byte by a golden corpus in every repository.
+Beside raw price and microstructure fields, the precomputed tensor holds indicators of
+[`wickra-core`](https://github.com/wickra-lib/wickra), so an agent observes the values a
+[backtest](https://backtest.wickra.org) or a live chart computes from the same candles.
 
-> Wickra Gym is a software library, not a trading system, and gives no financial
-> advice — its outputs are deterministic transforms of the input data and do not
-> predict future returns. Use it at your own risk.
+> An agent that earns reward in a replayed market has learned that market, not the next one.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
