@@ -3,7 +3,7 @@
 The native crate — the same engine every other binding of Wickra Gym wraps.
 
 ```bash
-cargo add wickra-gym
+cargo add wickra-gym-core wickra-data
 ```
 
 [`examples/rust/src/main.rs`](https://github.com/wickra-lib/wickra-gym/blob/main/examples/rust/src/main.rs) is the runnable example the CI examples job builds; in full:

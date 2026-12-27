@@ -39,7 +39,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-gym' },
   { label: 'Node', lang: 'bash', code: 'npm install wickra-gym' },
-  { label: 'Rust', lang: 'bash', code: 'cargo add wickra-gym' },
+  { label: 'Rust', lang: 'bash', code: 'cargo add wickra-gym-core' },
   { label: 'WASM', lang: 'bash', code: 'npm install wickra-gym-wasm' },
   { label: 'C', lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-gym/releases' },
   { label: 'C#', lang: 'bash', code: 'dotnet add package Wickra.Gym' },
