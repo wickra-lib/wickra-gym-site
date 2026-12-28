@@ -9,7 +9,7 @@ byte-identical to every other language binding.
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-gym</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 
