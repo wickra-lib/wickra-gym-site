@@ -1,4 +1,6 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { applySeo, productSite, sitemapItems } from './seo'
 import wasm from 'vite-plugin-wasm'
 import topLevelAwait from 'vite-plugin-top-level-await'
 
@@ -36,6 +38,10 @@ const structuredData = {
   ],
 }
 
+// Per-page canonical, title, description, og/twitter tags and JSON-LD; thin
+// API/security/privacy pages leave the index. See seo.ts.
+const SEO = productSite('https://gym.wickra.org', 'Wickra Gym')
+
 export default defineConfig({
   title: 'Wickra Gym',
   description:
@@ -46,7 +52,7 @@ export default defineConfig({
   // Served at the domain root (gym.wickra.org via Cloudflare Pages).
   base: '/',
 
-  sitemap: { hostname: 'https://gym.wickra.org' },
+  sitemap: { hostname: 'https://gym.wickra.org', transformItems: sitemapItems },
 
   // README.md is repo documentation, not a site page — keep it out of the build.
   srcExclude: ['README.md'],
@@ -60,34 +66,24 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Wickra Gym — a Gymnasium-compatible backtest environment with O(1) steps' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          'A Gymnasium-compatible, microstructure-aware backtest environment: precompute the dataset to a fixed feature tensor once, and every step() becomes a pure array index.',
-      },
-    ],
-    ['meta', { property: 'og:image', content: 'https://gym.wickra.org/og-banner.webp' }],
+    ['meta', { property: 'og:image', content: 'https://gym.wickra.org/og-card.jpg' }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Wickra Gym — O(1) steps. Deterministic rollouts.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://gym.wickra.org/og-banner.webp' }],
+    ['meta', { name: 'twitter:image', content: 'https://gym.wickra.org/og-card.jpg' }],
+    ['meta', { name: 'twitter:image:alt', content: 'Wickra Gym — O(1) steps. Deterministic rollouts.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 
-  transformPageData(pageData) {
-    const path = pageData.relativePath.replace(/(?:index)?\.md$/, '')
-    const canonical = `https://gym.wickra.org/${path}`
-    pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push(
-      ['link', { rel: 'canonical', href: canonical }],
-      ['meta', { property: 'og:url', content: canonical }],
-    )
+  transformPageData(pageData, ctx) {
+    applySeo(pageData, ctx, SEO)
   },
 
   themeConfig: {
     siteTitle: 'Wickra Gym',
-    logo: { src: '/wickra-mark.svg', alt: 'Wickra Gym' },
+    logo: { src: '/wickra-mark.svg', alt: 'Wickra Gym', width: 30, height: 30 },
     logoLink: 'https://wickra.org/',
 
     nav: [
@@ -97,15 +93,15 @@ export default defineConfig({
       {
         text: 'API',
         items: [
-          { text: 'Rust', link: '/api/rust' },
-          { text: 'Python', link: '/api/python' },
-          { text: 'Node', link: '/api/node' },
-          { text: 'WASM', link: '/api/wasm' },
-          { text: 'C', link: '/api/c' },
-          { text: 'C#', link: '/api/csharp' },
-          { text: 'Go', link: '/api/go' },
-          { text: 'Java', link: '/api/java' },
-          { text: 'R', link: '/api/r' },
+          { text: 'Rust API', link: '/api/rust' },
+          { text: 'Python API', link: '/api/python' },
+          { text: 'Node API', link: '/api/node' },
+          { text: 'WASM API', link: '/api/wasm' },
+          { text: 'C API', link: '/api/c' },
+          { text: 'C# API', link: '/api/csharp' },
+          { text: 'Go API', link: '/api/go' },
+          { text: 'Java API', link: '/api/java' },
+          { text: 'R API', link: '/api/r' },
         ],
       },
       { text: 'GitHub', link: 'https://github.com/wickra-lib/wickra-gym' },
@@ -202,11 +198,23 @@ export default defineConfig({
   },
 
   markdown: {
+    // No permalink anchor in the H1: its zero-width-space symbol became part of
+    // the heading text that search engines read.
+    anchor: { level: [2, 3, 4, 5, 6] },
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: false,
   },
 
   vite: {
+    resolve: {
+      // The home page's root as a <main> landmark (theme/HomeMain.vue).
+      alias: [
+        {
+          find: /^.*\/VPHome\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/HomeMain.vue', import.meta.url)),
+        },
+      ],
+    },
     // wickra-wasm is a wasm-pack `--target bundler` build: its JS glue does
     // `import * as wasm from './wickra_wasm_bg.wasm'` and expects the bundler
     // to instantiate the module and expose its exports. vite-plugin-wasm does

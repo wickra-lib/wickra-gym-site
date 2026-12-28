@@ -10,3 +10,21 @@ Wickra Gym exposes a Gymnasium-compatible environment over a deterministic backt
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the ecosystem is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Benchmarks](https://gym.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://gym.wickra.org/about): what it is, who it is for, how it is built.
+- [Wickra Gym for Rust](https://gym.wickra.org/api/rust): install line and a first example.
+- [Wickra Gym for Python](https://gym.wickra.org/api/python): install line and a first example.
+- [Wickra Gym for Node.js](https://gym.wickra.org/api/node): install line and a first example.
+- [Wickra Gym for WebAssembly](https://gym.wickra.org/api/wasm): install line and a first example.
+- [Wickra Gym for C and C++](https://gym.wickra.org/api/c): install line and a first example.
+- [Wickra Gym for C#](https://gym.wickra.org/api/csharp): install line and a first example.
+- [Wickra Gym for Go](https://gym.wickra.org/api/go): install line and a first example.
+- [Wickra Gym for Java](https://gym.wickra.org/api/java): install line and a first example.
+- [Wickra Gym for R](https://gym.wickra.org/api/r): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.

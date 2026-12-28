@@ -6,13 +6,12 @@ The feature-tensor precompute runs sequentially here — byte-identical to the
 native parallel build — so a WASM rollout matches every other language binding.
 
 ```bash
-npm install wickra-gym-wasm
+npm install wickra-gym-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```js
-import init, { Env } from "wickra-gym-wasm";
-
-await init();
+import { Env } from "wickra-gym-wasm";
 
 const spec = JSON.stringify({
   dataset_ref: "demo",

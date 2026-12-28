@@ -1,15 +1,17 @@
 ---
 layout: home
-title: "Wickra Gym — A Gymnasium-compatible, microstructure-aware backtest environment with O(1) steps for deterministic reinforcement-learning rollouts"
+title: "Wickra Gym — a Gymnasium backtest environment for RL"
 titleTemplate: false
 
 hero:
-  name: "Wickra Gym"
+  name: "Wickra Gym "
   text: "O(1) steps. Deterministic rollouts."
   tagline: "A Gymnasium-compatible, microstructure-aware backtest environment: precompute the dataset to a fixed feature tensor once, and every step() becomes a pure array index."
   image:
     src: /wickra-mark.svg
     alt: "Wickra Gym"
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -37,7 +39,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-gym' },
   { label: 'Node', lang: 'bash', code: 'npm install wickra-gym' },
-  { label: 'Rust', lang: 'bash', code: 'cargo add wickra-gym' },
+  { label: 'Rust', lang: 'bash', code: 'cargo add wickra-gym-core' },
   { label: 'WASM', lang: 'bash', code: 'npm install wickra-gym-wasm' },
   { label: 'C', lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-gym/releases' },
   { label: 'C#', lang: 'bash', code: 'dotnet add package Wickra.Gym' },
@@ -49,20 +51,18 @@ const installTabs = [
 
 ## Install
 
-The same engine from every language — native Rust, Python, Node.js and WASM, plus a C
-ABI for C, C++, C#, Go, Java and R.
+For reinforcement learning you will most likely want the Python package and its Gymnasium
+wrapper; the environment underneath steps the same way from the other nine languages.
 
 <InstallTabs :tabs="installTabs" />
 
-The [API pages](/api/rust) carry a quick start per language; the
-[repository README](https://github.com/wickra-lib/wickra-gym#readme) the same in one place.
+A first episode in each language: [API pages](/api/python).
 
 ## Built on the Wickra core
 
-Wickra Gym is part of the [Wickra](https://wickra.org) ecosystem — one indicator core,
-twenty-three products, the same ten-language binding surface in every one of them,
-checked byte-for-byte by a golden corpus in every repository.
+Beside raw price and microstructure fields, the precomputed tensor holds indicators of
+[`wickra-core`](https://github.com/wickra-lib/wickra), so an agent observes the values a
+[backtest](https://backtest.wickra.org) or a live chart computes from the same candles.
 
-> Wickra Gym is a software library, not a trading system, and gives no financial
-> advice — its outputs are deterministic transforms of the input data and do not
-> predict future returns. Use it at your own risk.
+> An agent that earns reward in a replayed market has learned that market, not the next one.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
